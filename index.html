@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Modern Banking Application</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a4f72;
+            --secondary: #3a7ca5;
+            --accent: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+        }
+        
+        .logo h1 {
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+        
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 0.5rem;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .sidebar-menu a {
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--light);
+            color: var(--primary);
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .account-balance {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 1rem 0;
+        }
+        
+        .account-number {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .transaction-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .transaction-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .transaction-title {
+            font-weight: 500;
+        }
+        
+        .transaction-date {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .transaction-amount {
+            font-weight: 600;
+        }
+        
+        .deposit {
+            color: var(--accent);
+        }
+        
+        .withdrawal {
+            color: var(--danger);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: white;
+        }
+        
+        .notification-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .notification {
+            background-color: white;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            max-width: 350px;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .pattern-indicator {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .pattern-section {
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .pattern-title {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        .account-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .account-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .account-card h3 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .account-card-balance {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+        
+        .account-card-number {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .account-card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .account-card-actions button {
+            flex: 1;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .account-card-actions button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        .transaction-table th, .transaction-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .transaction-table th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+        
+        .transaction-table tr:hover {
+            background-color: var(--light);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section a {
+            color: var(--light-gray);
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .account-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-actions {
+                justify-content: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .transaction-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="dashboard-link">
+                    <i class="fas fa-landmark"></i>
+                    <h1>SecureBank</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-section="accounts">Accounts</a></li>
+                        <li><a href="#" class="nav-link" data-section="transactions">Transactions</a></li>
+                        <li><a href="#" class="nav-link" data-section="transfers">Transfers</a></li>
+                        <li><a href="#" class="nav-link" data-section="billpay">Bill Pay</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline"><i class="fas fa-bell"></i></button>
+                    <button class="btn btn-outline">John Doe</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>Accounts</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="account-link active" data-account="savings"><i class="fas fa-piggy-bank"></i> Savings Account</a></li>
+                    <li><a href="#" class="account-link" data-account="checking"><i class="fas fa-money-check"></i> Checking Account</a></li>
+                    <li><a href="#" class="account-link" data-account="investment"><i class="fas fa-chart-line"></i> Investment Account</a></li>
+                    <li><a href="#" class="account-link" data-account="credit"><i class="fas fa-credit-card"></i> Credit Cards</a></li>
+                </ul>
+
+                <h3>Services</h3>
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="service-link" data-service="transfer"><i class="fas fa-exchange-alt"></i> Transfer Money</a></li>
+                    <li><a href="#" class="service-link" data-service="history"><i class="fas fa-history"></i> Transaction History</a></li>
+                    <li><a href="#" class="service-link" data-service="calculators"><i class="fas fa-calculator"></i> Calculators</a></li>
+                    <li><a href="#" class="service-link" data-service="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </aside>
+
+            <main>
+                <!-- Dashboard Section -->
+                <div class="content-section active" id="dashboard-section">
+                    <div class="dashboard">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Savings Account</h2>
+                                <span class="pattern-indicator">Observer Pattern</span>
+                            </div>
+                            <div class="account-balance">$12,458.75</div>
+                            <div class="account-number">Account: •••• •••• •••• 4582</div>
+                            <div class="card-header" style="margin-top: 1.5rem;">
+                                <h3>Recent Transactions</h3>
+                            </div>
+                            <ul class="transaction-list" id="transaction-list">
+                                <li class="transaction-item">
+                                    <div class="transaction-details">
+                                        <span class="transaction-title">Direct Deposit</span>
+                                        <span class="transaction-date">Aug 15, 2023</span>
+                                    </div>
+                                    <div class="transaction-amount deposit">+$2,500.00</div>
+                                </li>
+                                <li class="transaction-item">
+                                    <div class="transaction-details">
+                                        <span class="transaction-title">Electric Bill Payment</span>
+                                        <span class="transaction-date">Aug 12, 2023</span>
+                                    </div>
+                                    <div class="transaction-amount withdrawal">-$145.30</div>
+                                </li>
+                                <li class="transaction-item">
+                                    <div class="transaction-details">
+                                        <span class="transaction-title">Online Shopping</span>
+                                        <span class="transaction-date">Aug 10, 2023</span>
+                                    </div>
+                                    <div class="transaction-amount withdrawal">-$89.99</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Quick Actions</h2>
+                            </div>
+                            <div class="pattern-section">
+                                <span class="pattern-indicator">Command Pattern</span>
+                                <h3 class="pattern-title">Transaction Commands</h3>
+                                <div class="form-group">
+                                    <button class="btn btn-primary" id="deposit-btn" style="width: 100%; margin-bottom: 10px;">
+                                        <i class="fas fa-plus-circle"></i> Deposit
+                                    </button>
+                                    <button class="btn btn-primary" id="withdraw-btn" style="width: 100%; margin-bottom: 10px;">
+                                        <i class="fas fa-minus-circle"></i> Withdraw
+                                    </button>
+                                    <button class="btn btn-primary" id="transfer-btn" style="width: 100%;">
+                                        <i class="fas fa-exchange-alt"></i> Transfer
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pattern-section">
+                                <span class="pattern-indicator">Strategy Pattern</span>
+                                <h3 class="pattern-title">Interest Calculation</h3>
+                                <div class="form-group">
+                                    <label class="form-label">Select Account Type</label>
+                                    <select class="form-select" id="account-type">
+                                        <option value="savings">Savings Account</option>
+                                        <option value="fixed">Fixed Deposit</option>
+                                        <option value="current">Current Account</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Amount</label>
+                                    <input type="number" class="form-control" id="interest-amount" placeholder="Enter amount">
+                                </div>
+                                <button class="btn btn-primary" id="calculate-interest" style="width: 100%;">
+                                    Calculate Interest
+                                </button>
+                                <div id="interest-result" style="margin-top: 1rem; padding: 1rem; background-color: var(--light-gray); border-radius: 4px; display: none;">
+                                    <strong>Interest Calculated: <span id="interest-value">$0.00</span></strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Make a Transfer</h2>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">From Account</label>
+                                <select class="form-select">
+                                    <option>Savings Account (••••4582)</option>
+                                    <option>Checking Account (••••7821)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">To Account</label>
+                                <input type="text" class="form-control" placeholder="Account Number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Amount</label>
+                                <input type="number" class="form-control" placeholder="0.00">
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%;">Transfer Funds</button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Account Overview</h2>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                                <div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">Total Balance</div>
+                                    <div style="font-size: 1.5rem; font-weight: 600;">$24,892.18</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">Monthly Spending</div>
+                                    <div style="font-size: 1.5rem; font-weight: 600;">$3,245.50</div>
+                                </div>
+                            </div>
+                            <div style="height: 200px; background-color: var(--light-gray); border-radius: 4px; display: flex; align-items: center; justify-content: center;">
+                                <span style="color: var(--gray);">Spending Chart Visualization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accounts Section -->
+                <div class="content-section" id="accounts-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">My Accounts</h2>
+                        </div>
+                        <div class="account-grid">
+                            <div class="account-card">
+                                <h3><i class="fas fa-piggy-bank"></i> Savings Account</h3>
+                                <div class="account-card-balance">$12,458.75</div>
+                                <div class="account-card-number">**** **** **** 4582</div>
+                                <div class="account-card-actions">
+                                    <button>View Details</button>
+                                    <button>Transfer</button>
+                                </div>
+                            </div>
+                            <div class="account-card">
+                                <h3><i class="fas fa-money-check"></i> Checking Account</h3>
+                                <div class="account-card-balance">$8,742.36</div>
+                                <div class="account-card-number">**** **** **** 7821</div>
+                                <div class="account-card-actions">
+                                    <button>View Details</button>
+                                    <button>Transfer</button>
+                                </div>
+                            </div>
+                            <div class="account-card">
+                                <h3><i class="fas fa-chart-line"></i> Investment Account</h3>
+                                <div class="account-card-balance">$23,156.92</div>
+                                <div class="account-card-number">**** **** **** 9354</div>
+                                <div class="account-card-actions">
+                                    <button>View Details</button>
+                                    <button>Trade</button>
+                                </div>
+                            </div>
+                            <div class="account-card">
+                                <h3><i class="fas fa-credit-card"></i> Credit Card</h3>
+                                <div class="account-card-balance">-$2,458.30</div>
+                                <div class="account-card-number">**** **** **** 3217</div>
+                                <div class="account-card-actions">
+                                    <button>Pay Bill</button>
+                                    <button>Statement</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Section -->
+                <div class="content-section" id="transactions-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Transaction History</h2>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Select Account</label>
+                            <select class="form-select" id="transaction-account">
+                                <option value="all">All Accounts</option>
+                                <option value="savings">Savings Account</option>
+                                <option value="checking">Checking Account</option>
+                                <option value="investment">Investment Account</option>
+                                <option value="credit">Credit Card</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date Range</label>
+                            <select class="form-select" id="transaction-date">
+                                <option value="30">Last 30 Days</option>
+                                <option value="90">Last 90 Days</option>
+                                <option value="180">Last 6 Months</option>
+                                <option value="365">Last 12 Months</option>
+                            </select>
+                        </div>
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Aug 15, 2023</td>
+                                    <td>Direct Deposit</td>
+                                    <td>Income</td>
+                                    <td class="deposit">+$2,500.00</td>
+                                    <td>$12,458.75</td>
+                                </tr>
+                                <tr>
+                                    <td>Aug 12, 2023</td>
+                                    <td>Electric Bill Payment</td>
+                                    <td>Utilities</td>
+                                    <td class="withdrawal">-$145.30</td>
+                                    <td>$9,958.75</td>
+                                </tr>
+                                <tr>
+                                    <td>Aug 10, 2023</td>
+                                    <td>Online Shopping</td>
+                                    <td>Shopping</td>
+                                    <td class="withdrawal">-$89.99</td>
+                                    <td>$10,104.05</td>
+                                </tr>
+                                <tr>
+                                    <td>Aug 5, 2023</td>
+                                    <td>Groceries</td>
+                                    <td>Food</td>
+                                    <td class="withdrawal">-$125.45</td>
+                                    <td>$10,194.04</td>
+                                </tr>
+                                <tr>
+                                    <td>Aug 2, 2023</td>
+                                    <td>Dividend Payment</td>
+                                    <td>Investment</td>
+                                    <td class="deposit">+$86.32</td>
+                                    <td>$10,319.49</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Transfers Section -->
+                <div class="content-section" id="transfers-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Transfer Funds</h2>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">From Account</label>
+                            <select class="form-select">
+                                <option>Savings Account (••••4582) - $12,458.75</option>
+                                <option>Checking Account (••••7821) - $8,742.36</option>
+                                <option>Investment Account (••••9354) - $23,156.92</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">To Account</label>
+                            <select class="form-select">
+                                <option>Savings Account (••••4582) - $12,458.75</option>
+                                <option>Checking Account (••••7821) - $8,742.36</option>
+                                <option>Investment Account (••••9354) - $23,156.92</option>
+                                <option>External Account</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount</label>
+                            <input type="number" class="form-control" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Schedule Transfer</label>
+                            <select class="form-select">
+                                <option>Now</option>
+                                <option>Tomorrow</option>
+                                <option>Next Week</option>
+                                <option>Recurring</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Review Transfer</button>
+                    </div>
+
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">Recent Transfers</h2>
+                        </div>
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Aug 10, 2023</td>
+                                    <td>Savings Account</td>
+                                    <td>Checking Account</td>
+                                    <td>$500.00</td>
+                                    <td>Completed</td>
+                                </tr>
+                                <tr>
+                                    <td>Aug 5, 2023</td>
+                                    <td>Checking Account</td>
+                                    <td>Credit Card</td>
+                                    <td>$350.00</td>
+                                    <td>Completed</td>
+                                </tr>
+                                <tr>
+                                    <td>Jul 28, 2023</td>
+                                    <td>Savings Account</td>
+                                    <td>Investment Account</td>
+                                    <td>$1,000.00</td>
+                                    <td>Completed</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Bill Pay Section -->
+                <div class="content-section" id="billpay-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Pay Bills</h2>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Payee</label>
+                            <select class="form-select">
+                                <option>Select a payee</option>
+                                <option>Electric Company</option>
+                                <option>Water Department</option>
+                                <option>Internet Provider</option>
+                                <option>Credit Card Company</option>
+                                <option>Mortgage Lender</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">From Account</label>
+                            <select class="form-select">
+                                <option>Savings Account (••••4582) - $12,458.75</option>
+                                <option>Checking Account (••••7821) - $8,742.36</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Amount</label>
+                            <input type="number" class="form-control" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Due Date</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Frequency</label>
+                            <select class="form-select">
+                                <option>One-time payment</option>
+                                <option>Monthly</option>
+                                <option>Quarterly</option>
+                                <option>Annually</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;">Schedule Payment</button>
+                    </div>
+
+                    <div class="card" style="margin-top: 1.5rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">Scheduled Payments</h2>
+                        </div>
+                        <table class="transaction-table">
+                            <thead>
+                                <tr>
+                                    <th>Payee</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Frequency</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Electric Company</td>
+                                    <td>$145.30</td>
+                                    <td>Sep 12, 2023</td>
+                                    <td>Monthly</td>
+                                    <td><button class="btn btn-primary" style="padding: 0.2rem 0.5rem;">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Internet Provider</td>
+                                    <td>$89.99</td>
+                                    <td>Sep 5, 2023</td>
+                                    <td>Monthly</td>
+                                    <td><button class="btn btn-primary" style="padding: 0.2rem 0.5rem;">Edit</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Mortgage Lender</td>
+                                    <td>$1,245.00</td>
+                                    <td>Sep 1, 2023</td>
+                                    <td>Monthly</td>
+                                    <td><button class="btn btn-primary" style="padding: 0.2rem 0.5rem;">Edit</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="notification-panel" id="notification-panel">
+        <!-- Notifications will be added here dynamically -->
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SecureBank</h3>
+                    <p>Providing secure banking solutions for over 25 years.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1-800-SECURE-BANK</li>
+                        <li><i class="fas fa-envelope"></i> support@securebank.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Banking Ave, Finance City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SecureBank. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation links
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = this.getAttribute('data-section') + '-section';
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+            
+            // Dashboard link
+            document.getElementById('dashboard-link').addEventListener('click', function() {
+                navLinks.forEach(l => l.classList.remove('active'));
+                contentSections.forEach(s => s.classList.remove('active'));
+                
+                document.querySelector('[data-section="dashboard"]').classList.add('active');
+                document.getElementById('dashboard-section').classList.add('active');
+            });
+            
+            // Account links
+            const accountLinks = document.querySelectorAll('.account-link');
+            accountLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all account links
+                    accountLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked account link
+                    this.classList.add('active');
+                    
+                    // For this demo, just show the accounts section
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    document.querySelector('[data-section="accounts"]').classList.add('active');
+                    document.getElementById('accounts-section').classList.add('active');
+                });
+            });
+            
+            // Service links
+            const serviceLinks = document.querySelectorAll('.service-link');
+            serviceLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const service = this.getAttribute('data-service');
+                    
+                    // Navigate to appropriate section based on service
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    if (service === 'transfer') {
+                        document.querySelector('[data-section="transfers"]').classList.add('active');
+                        document.getElementById('transfers-section').classList.add('active');
+                    } else if (service === 'history') {
+                        document.querySelector('[data-section="transactions"]').classList.add('active');
+                        document.getElementById('transactions-section').classList.add('active');
+                    } else if (service === 'calculators' || service === 'settings') {
+                        // For this demo, just show dashboard
+                        document.querySelector('[data-section="dashboard"]').classList.add('active');
+                        document.getElementById('dashboard-section').classList.add('active');
+                    }
+                });
+            });
+            
+            // Observer Pattern Implementation
+            class Account {
+                constructor() {
+                    this.balance = 12458.75;
+                    this.observers = [];
+                    this.transactions = [
+                        { type: 'deposit', title: 'Direct Deposit', amount: 2500.00, date: 'Aug 15, 2023' },
+                        { type: 'withdrawal', title: 'Electric Bill Payment', amount: 145.30, date: 'Aug 12, 2023' },
+                        { type: 'withdrawal', title: 'Online Shopping', amount: 89.99, date: 'Aug 10, 2023' }
+                    ];
+                }
+
+                addObserver(observer) {
+                    this.observers.push(observer);
+                }
+
+                removeObserver(observer) {
+                    this.observers = this.observers.filter(obs => obs !== observer);
+                }
+
+                notifyObservers(transaction) {
+                    this.observers.forEach(observer => observer.update(transaction));
+                }
+
+                deposit(amount) {
+                    this.balance += amount;
+                    const transaction = { type: 'deposit', title: 'Deposit', amount, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) };
+                    this.transactions.unshift(transaction);
+                    this.notifyObservers(transaction);
+                    this.updateUI();
+                }
+
+                withdraw(amount) {
+                    if (amount <= this.balance) {
+                        this.balance -= amount;
+                        const transaction = { type: 'withdrawal', title: 'Withdrawal', amount, date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) };
+                        this.transactions.unshift(transaction);
+                        this.notifyObservers(transaction);
+                        this.updateUI();
+                        return true;
+                    } else {
+                        alert('Insufficient funds!');
+                        return false;
+                    }
+                }
+
+                updateUI() {
+                    document.querySelector('.account-balance').textContent = `$${this.balance.toFixed(2)}`;
+                    const transactionList = document.getElementById('transaction-list');
+                    transactionList.innerHTML = '';
+                    
+                    this.transactions.slice(0, 5).forEach(transaction => {
+                        const li = document.createElement('li');
+                        li.className = 'transaction-item';
+                        li.innerHTML = `
+                            <div class="transaction-details">
+                                <span class="transaction-title">${transaction.title}</span>
+                                <span class="transaction-date">${transaction.date}</span>
+                            </div>
+                            <div class="transaction-amount ${transaction.type}">${transaction.type === 'deposit' ? '+' : '-'}$${transaction.amount.toFixed(2)}</div>
+                        `;
+                        transactionList.appendChild(li);
+                    });
+                }
+            }
+
+            class NotificationObserver {
+                update(transaction) {
+                    const notificationPanel = document.getElementById('notification-panel');
+                    const notification = document.createElement('div');
+                    notification.className = 'notification';
+                    
+                    let message = '';
+                    if (transaction.type === 'deposit') {
+                        message = `Deposit of $${transaction.amount.toFixed(2)} received.`;
+                    } else {
+                        message = `Withdrawal of $${transaction.amount.toFixed(2)} processed.`;
+                    }
+                    
+                    notification.innerHTML = `
+                        <i class="fas fa-bell"></i>
+                        <div>
+                            <strong>Account Notification</strong>
+                            <p>${message} Your account balance has been updated.</p>
+                        </div>
+                    `;
+                    
+                    notificationPanel.appendChild(notification);
+                    
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 5000);
+                }
+            }
+
+            // Strategy Pattern Implementation
+            class InterestStrategy {
+                calculate(amount) {
+                    return 0;
+                }
+            }
+
+            class SavingsInterestStrategy extends InterestStrategy {
+                calculate(amount) {
+                    return amount * 0.02; // 2% interest
+                }
+            }
+
+            class FixedDepositInterestStrategy extends InterestStrategy {
+                calculate(amount) {
+                    return amount * 0.05; // 5% interest
+                }
+            }
+
+            class CurrentAccountInterestStrategy extends InterestStrategy {
+                calculate(amount) {
+                    return amount * 0.01; // 1% interest
+                }
+            }
+
+            class InterestCalculator {
+                setStrategy(strategy) {
+                    this.strategy = strategy;
+                }
+                
+                calculate(amount) {
+                    if (this.strategy) {
+                        return this.strategy.calculate(amount);
+                    }
+                    return 0;
+                }
+            }
+
+            // Command Pattern Implementation
+            class Command {
+                execute() {}
+                undo() {}
+            }
+
+            class DepositCommand extends Command {
+                constructor(account, amount) {
+                    super();
+                    this.account = account;
+                    this.amount = amount;
+                }
+                
+                execute() {
+                    this.account.deposit(this.amount);
+                    return true;
+                }
+                
+                undo() {
+                    this.account.withdraw(this.amount);
+                    return true;
+                }
+            }
+
+            class WithdrawCommand extends Command {
+                constructor(account, amount) {
+                    super();
+                    this.account = account;
+                    this.amount = amount;
+                }
+                
+                execute() {
+                    return this.account.withdraw(this.amount);
+                }
+                
+                undo() {
+                    this.account.deposit(this.amount);
+                    return true;
+                }
+            }
+
+            // Initialize the application
+            const account = new Account();
+            const notificationObserver = new NotificationObserver();
+            account.addObserver(notificationObserver);
+
+            const interestCalculator = new InterestCalculator();
+
+            // Set up event listeners
+            document.getElementById('deposit-btn').addEventListener('click', () => {
+                const amount = parseFloat(prompt('Enter deposit amount:'));
+                if (!isNaN(amount) && amount > 0) {
+                    const depositCommand = new DepositCommand(account, amount);
+                    depositCommand.execute();
+                }
+            });
+
+            document.getElementById('withdraw-btn').addEventListener('click', () => {
+                const amount = parseFloat(prompt('Enter withdrawal amount:'));
+                if (!isNaN(amount) && amount > 0) {
+                    const withdrawCommand = new WithdrawCommand(account, amount);
+                    withdrawCommand.execute();
+                }
+            });
+
+            document.getElementById('calculate-interest').addEventListener('click', () => {
+                const amount = parseFloat(document.getElementById('interest-amount').value);
+                const accountType = document.getElementById('account-type').value;
+                
+                if (isNaN(amount) || amount <= 0) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+                
+                let strategy;
+                switch(accountType) {
+                    case 'savings':
+                        strategy = new SavingsInterestStrategy();
+                        break;
+                    case 'fixed':
+                        strategy = new FixedDepositInterestStrategy();
+                        break;
+                    case 'current':
+                        strategy = new CurrentAccountInterestStrategy();
+                        break;
+                    default:
+                        strategy = new SavingsInterestStrategy();
+                }
+                
+                interestCalculator.setStrategy(strategy);
+                const interest = interestCalculator.calculate(amount);
+                
+                document.getElementById('interest-value').textContent = `$${interest.toFixed(2)}`;
+                document.getElementById('interest-result').style.display = 'block';
+            });
+
+            // Initial UI update
+            account.updateUI();
+        });
+    </script>
+</body>
+</html>
